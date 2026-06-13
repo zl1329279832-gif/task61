@@ -1,23 +1,24 @@
-# Tomcat
+# ============================================================
+# 公共配置 —— 所有环境共享
+# 通过 spring.profiles.active 激活具体环境（dev / test / prod）
+# ============================================================
+
 server:
-    tomcat:
-        uri-encoding: UTF-8
-    port: 8080
-    servlet:
-        context-path: /springbootp0eo6
+  tomcat:
+    uri-encoding: UTF-8
+  port: 8080
+  servlet:
+    context-path: /springbootp0eo6
 
 spring:
-    datasource:
-        driverClassName: com.mysql.jdbc.Driver
-        url: jdbc:mysql://127.0.0.1:3306/springbootp0eo6?useUnicode=true&characterEncoding=utf-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC
-        username: root
-        password: 123456
-    servlet:
-      multipart:
-        max-file-size: 10MB
-        max-request-size: 10MB
-    resources:
-      static-locations: classpath:static/,file:static/
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  resources:
+    static-locations: classpath:static/,file:static/
+  flyway:
+    locations: classpath:db/migration
 
 #mybatis
 mybatis-plus:
@@ -43,4 +44,4 @@ mybatis-plus:
     cache-enabled: false
     call-setters-on-nulls: true
     #springboot 项目mybatis plus 设置 jdbcTypeForNull (oracle数据库需配置JdbcType.NULL, 默认是Other)
-    jdbc-type-for-null: 'null' 
+    jdbc-type-for-null: 'null'
