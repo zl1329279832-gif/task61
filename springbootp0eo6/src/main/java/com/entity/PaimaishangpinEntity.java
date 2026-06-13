@@ -90,10 +90,32 @@ public class PaimaishangpinEntity<T> implements Serializable {
 	/**
 	 * 活动状态
 	 */
-					
+
 	private String huodongzhuangtai;
-	
-	
+
+	/**
+	 * 开盘时间
+	 */
+
+	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat
+	private Date kaipanshijian;
+
+	/**
+	 * 结盘时间
+	 */
+
+	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat
+	private Date jiepanshijian;
+
+	/**
+	 * 最小加步（最小加价金额）
+	 */
+
+	private Integer zuixiaojiabu;
+
+
 	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat
 	private Date addtime;
@@ -195,6 +217,30 @@ public class PaimaishangpinEntity<T> implements Serializable {
 	 */
 	public String getHuodongzhuangtai() {
 		return huodongzhuangtai;
+	}
+
+	public Date getKaipanshijian() {
+		return kaipanshijian;
+	}
+
+	public void setKaipanshijian(Date kaipanshijian) {
+		this.kaipanshijian = kaipanshijian;
+	}
+
+	public Date getJiepanshijian() {
+		return jiepanshijian;
+	}
+
+	public void setJiepanshijian(Date jiepanshijian) {
+		this.jiepanshijian = jiepanshijian;
+	}
+
+	public Integer getZuixiaojiabu() {
+		return zuixiaojiabu;
+	}
+
+	public void setZuixiaojiabu(Integer zuixiaojiabu) {
+		this.zuixiaojiabu = zuixiaojiabu;
 	}
 
 }

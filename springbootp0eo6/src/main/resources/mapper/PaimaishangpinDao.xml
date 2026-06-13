@@ -12,6 +12,9 @@
         <result property="shangpinxiangqing" column="shangpinxiangqing"/>
         <result property="huodongshijian" column="huodongshijian"/>
         <result property="huodongzhuangtai" column="huodongzhuangtai"/>
+        <result property="kaipanshijian" column="kaipanshijian"/>
+        <result property="jiepanshijian" column="jiepanshijian"/>
+        <result property="zuixiaojiabu" column="zuixiaojiabu"/>
     </resultMap>
 
 	<select id="selectListVO"
@@ -37,5 +40,15 @@
 		resultType="com.entity.view.PaimaishangpinView" >
 		SELECT * FROM paimaishangpin  paimaishangpin <where> 1=1 ${ew.sqlSegment}</where>
 	</select>
-	
+
+	<!-- 行锁查询：用于竞价并发控制，SELECT FOR UPDATE 锁住行直到事务结束 -->
+	<select id="selectForUpdate" resultType="com.entity.PaimaishangpinEntity">
+		SELECT * FROM paimaishangpin WHERE id = #{id} FOR UPDATE
+	</select>
+
+	<!-- 查询某商品当前最高出价，无出价返回 NULL -->
+	<select id="selectMaxBid" resultType="java.lang.Integer">
+		SELECT MAX(jiage) FROM lishijingpai WHERE shangpinid = #{shangpinid}
+	</select>
+
 </mapper>

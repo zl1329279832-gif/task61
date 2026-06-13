@@ -13,21 +13,31 @@ import com.entity.view.PaimaishangpinView;
 
 /**
  * 拍卖商品
- * 
- * @author 
- * @email 
+ *
+ * @author
+ * @email
  * @date 2021-02-03 16:07:05
  */
 public interface PaimaishangpinDao extends BaseMapper<PaimaishangpinEntity> {
-	
+
 	List<PaimaishangpinVO> selectListVO(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
 	PaimaishangpinVO selectVO(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
 	List<PaimaishangpinView> selectListView(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
 
 	List<PaimaishangpinView> selectListView(Pagination page,@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
 	PaimaishangpinView selectView(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
+	/**
+	 * 行锁查询商品（SELECT FOR UPDATE），用于竞价并发控制
+	 */
+	PaimaishangpinEntity selectForUpdate(@Param("id") Long id);
+
+	/**
+	 * 查询某商品当前最高出价
+	 */
+	Integer selectMaxBid(@Param("shangpinid") Long shangpinid);
+
 }

@@ -27,6 +27,7 @@ import com.entity.PaimaishangpinEntity;
 import com.entity.view.PaimaishangpinView;
 
 import com.service.PaimaishangpinService;
+import com.service.JingpaiService;
 import com.service.TokenService;
 import com.utils.PageUtils;
 import com.utils.R;
@@ -38,8 +39,8 @@ import com.utils.CommonUtil;
 /**
  * 拍卖商品
  * 后端接口
- * @author 
- * @email 
+ * @author
+ * @email
  * @date 2021-02-03 16:07:05
  */
 @RestController
@@ -47,6 +48,9 @@ import com.utils.CommonUtil;
 public class PaimaishangpinController {
     @Autowired
     private PaimaishangpinService paimaishangpinService;
+
+    @Autowired
+    private JingpaiService jingpaiService;
     
 
 
@@ -109,6 +113,25 @@ public class PaimaishangpinController {
     public R detail(@PathVariable("id") Long id){
         PaimaishangpinEntity paimaishangpin = paimaishangpinService.selectById(id);
         return R.ok().put("data", paimaishangpin);
+    }
+
+    /**
+     * 出价接口
+     * 用户登录后调用，校验活动窗口、状态、金额后写入出价并更新现价
+     *
+     * @param shangpinId 拍卖商品 id
+     * @param jiage      出价金额（Integer，须 >= 当前价 + 最小加步）
+     */
+    @RequestMapping("/bid")
+    public R bid(@RequestParam Long shangpinId,
+                 @RequestParam Integer jiage,
+                 HttpServletRequest request) {
+        Long userId = (Long) request.getSession().getAttribute("userId");
+        if (userId == null) {
+            return R.error("请先登录");
+        }
+        String result = jingpaiService.placeBid(shangpinId, jiage, userId);
+        return R.ok(result);
     }
     
 

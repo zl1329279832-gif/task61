@@ -110,10 +110,16 @@ public class LishijingpaiEntity<T> implements Serializable {
 	/**
 	 * 审核回复
 	 */
-					
+
 	private String shhf;
-	
-	
+
+	/**
+	 * 商品id（关联拍卖商品）
+	 */
+
+	private Long shangpinid;
+
+
 	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat
 	private Date addtime;
@@ -251,6 +257,14 @@ public class LishijingpaiEntity<T> implements Serializable {
 	 */
 	public String getShhf() {
 		return shhf;
+	}
+
+	public Long getShangpinid() {
+		return shangpinid;
+	}
+
+	public void setShangpinid(Long shangpinid) {
+		this.shangpinid = shangpinid;
 	}
 
 }
