@@ -5,6 +5,7 @@
 
 	<!-- 可根据自己的需求，是否要使用 -->
     <resultMap type="com.entity.PaimaishangpinEntity" id="paimaishangpinMap">
+        <id property="id" column="id"/>
         <result property="shangpinmingcheng" column="shangpinmingcheng"/>
         <result property="shangpinleixing" column="shangpinleixing"/>
         <result property="tupian" column="tupian"/>
@@ -12,6 +13,7 @@
         <result property="shangpinxiangqing" column="shangpinxiangqing"/>
         <result property="huodongshijian" column="huodongshijian"/>
         <result property="huodongzhuangtai" column="huodongzhuangtai"/>
+        <result property="zuidijiajia" column="zuidijiajia"/>
     </resultMap>
 
 	<select id="selectListVO"
@@ -37,5 +39,9 @@
 		resultType="com.entity.view.PaimaishangpinView" >
 		SELECT * FROM paimaishangpin  paimaishangpin <where> 1=1 ${ew.sqlSegment}</where>
 	</select>
-	
+
+	<select id="selectByIdForUpdate" resultMap="paimaishangpinMap">
+		SELECT * FROM paimaishangpin WHERE id = #{id} FOR UPDATE
+	</select>
+
 </mapper>

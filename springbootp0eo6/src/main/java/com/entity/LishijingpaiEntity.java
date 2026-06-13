@@ -52,6 +52,10 @@ public class LishijingpaiEntity<T> implements Serializable {
 	@TableId
 	private Long id;
 	/**
+	 * 拍卖商品ID
+	 */
+	private Long paimaishangpinId;
+	/**
 	 * 商品名称
 	 */
 					
@@ -131,6 +135,18 @@ public class LishijingpaiEntity<T> implements Serializable {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+	/**
+	 * 设置：拍卖商品ID
+	 */
+	public void setPaimaishangpinId(Long paimaishangpinId) {
+		this.paimaishangpinId = paimaishangpinId;
+	}
+	/**
+	 * 获取：拍卖商品ID
+	 */
+	public Long getPaimaishangpinId() {
+		return paimaishangpinId;
 	}
 	/**
 	 * 设置：商品名称

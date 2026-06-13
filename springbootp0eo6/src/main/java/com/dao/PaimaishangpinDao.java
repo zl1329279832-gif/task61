@@ -19,15 +19,20 @@ import com.entity.view.PaimaishangpinView;
  * @date 2021-02-03 16:07:05
  */
 public interface PaimaishangpinDao extends BaseMapper<PaimaishangpinEntity> {
-	
+
 	List<PaimaishangpinVO> selectListVO(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
 	PaimaishangpinVO selectVO(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
 	List<PaimaishangpinView> selectListView(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
 
 	List<PaimaishangpinView> selectListView(Pagination page,@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
 	PaimaishangpinView selectView(@Param("ew") Wrapper<PaimaishangpinEntity> wrapper);
-	
+
+	/**
+	 * 行锁查询，用于竞价并发控制
+	 */
+	PaimaishangpinEntity selectByIdForUpdate(@Param("id") Long id);
+
 }

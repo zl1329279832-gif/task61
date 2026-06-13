@@ -90,8 +90,13 @@ public class PaimaishangpinEntity<T> implements Serializable {
 	/**
 	 * 活动状态
 	 */
-					
+
 	private String huodongzhuangtai;
+
+	/**
+	 * 最低加价（最小加价步长）
+	 */
+	private Integer zuidijiajia;
 	
 	
 	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
@@ -195,6 +200,18 @@ public class PaimaishangpinEntity<T> implements Serializable {
 	 */
 	public String getHuodongzhuangtai() {
 		return huodongzhuangtai;
+	}
+	/**
+	 * 设置：最低加价
+	 */
+	public void setZuidijiajia(Integer zuidijiajia) {
+		this.zuidijiajia = zuidijiajia;
+	}
+	/**
+	 * 获取：最低加价
+	 */
+	public Integer getZuidijiajia() {
+		return zuidijiajia;
 	}
 
 }
