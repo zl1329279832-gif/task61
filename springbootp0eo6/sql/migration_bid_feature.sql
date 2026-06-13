@@ -1,6 +1,8 @@
 -- ============================================================
--- 竞价功能数据库迁移脚本
--- 执行前请备份数据库
+--  竞价功能数据库迁移脚本
+--  NOTE: This migration is now managed by Flyway.
+--  See: src/main/resources/db/migration/V2__bid_feature.sql
+--  This file is kept for reference only. Do NOT run manually.
 -- ============================================================
 
 -- 1. 拍卖商品表：增加开盘时间、结盘时间、最小加步

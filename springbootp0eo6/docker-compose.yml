@@ -1,0 +1,66 @@
+# ============================================================
+#  Auction System - Docker Compose
+#  Usage:
+#    docker-compose up -d          # start MySQL + app
+#    docker-compose up db          # start MySQL only (for local dev)
+#    docker-compose logs -f app    # follow app logs
+#    docker-compose down -v        # stop and remove volumes
+# ============================================================
+
+version: "3.8"
+
+services:
+  # ---------- MySQL 8.0 ----------
+  db:
+    image: mysql:8.0
+    container_name: auction-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root123456}
+      MYSQL_DATABASE: ${DB_NAME:-springbootp0eo6}
+      MYSQL_USER: ${DB_USER:-auction}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-auction123}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+08:00
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_ROOT_PASSWORD:-root123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---------- Spring Boot App ----------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: auction-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-springbootp0eo6}
+      DB_USER: ${DB_USER:-auction}
+      DB_PASSWORD: ${DB_PASSWORD:-auction123}
+      UPLOAD_MAX_FILE_SIZE: ${UPLOAD_MAX_FILE_SIZE:-100MB}
+      UPLOAD_MAX_REQUEST_SIZE: ${UPLOAD_MAX_REQUEST_SIZE:-100MB}
+      JAVA_OPTS: ${JAVA_OPTS:--Xms256m -Xmx512m}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - upload_data:/app/static/upload
+
+volumes:
+  mysql_data:
+    driver: local
+  upload_data:
+    driver: local

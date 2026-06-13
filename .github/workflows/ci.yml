@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop, 'release/**' ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    # ---------- MySQL service container ----------
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root123456
+          MYSQL_DATABASE: springbootp0eo6_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot123456"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      # 1. Checkout
+      - uses: actions/checkout@v4
+
+      # 2. JDK 8 (matches pom.xml <java.version>1.8</java.version>)
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      # 3. Verify MySQL is reachable
+      - name: Wait for MySQL
+        run: |
+          for i in $(seq 1 30); do
+            if mysqladmin ping -h 127.0.0.1 -uroot -proot123456 --silent; then
+              echo "MySQL is ready"
+              break
+            fi
+            echo "Waiting for MySQL... ($i)"
+            sleep 2
+          done
+
+      # 4. Create test database (Flyway will create tables on app start)
+      - name: Prepare test database
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot123456 \
+            -e "CREATE DATABASE IF NOT EXISTS springbootp0eo6_test \
+                DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+      # 5. Build + test (test profile connects to the CI MySQL service)
+      - name: Maven build & test
+        working-directory: springbootp0eo6
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_NAME: springbootp0eo6_test
+          DB_USER: root
+          DB_PASSWORD: root123456
+        run: ./mvnw -B clean test -Dspring.profiles.active=test
